@@ -296,6 +296,13 @@ plugin SDK's `C++` directory: the plugin references the local SDK at
 `../../API/RainmeterAPI.h` and its matching `API/x64` or `API/x32` library.
 The SDK is not bundled.
 
+Version 2.3.0 retains the 2.2 playback behavior and updates build hardening.
+
+Release builds keep read-only data (`.rdata`) separate from executable code
+(`.text`) and enable Control Flow Guard in the compiler and linker. ASLR and
+DEP are also enabled explicitly. These are build hardening settings; they do
+not establish that antivirus vendors will classify the resulting DLL as clean.
+
 After building both architectures and copying their DLLs into `Releases/x64`
 and `Releases/x32`, run `python tools/PackageRelease.py` to build and verify the
 versioned RMSKIN in `output/release`. `--output` selects another destination.
@@ -414,7 +421,7 @@ extraction, not initial frame extraction, and is not a performance guarantee for
 other files, frame rates, skin configurations, or hardware. CPU-cycle counts
 are machine-specific counters and are not converted into elapsed time.
 
-Version **2.2.0** checks the measure's `Disabled` and `Paused` flags before reading any
+Version **2.3.0** checks the measure's `Disabled` and `Paused` flags before reading any
 animation options. With `Disabled=1` or `Paused=1`, creation does not resolve `ImageName`,
 create workers, extract frames, log source errors, or send a first frame.
 Commands received while disabled or paused do not initialize playback. Clear the
